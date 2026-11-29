@@ -1,9 +1,9 @@
 {
   "ttt": {
     "board": [
+      "O",
       "",
-      "",
-      "",
+      "X",
       "",
       "X",
       "O",
@@ -17,6 +17,11 @@
       "draws": 0
     },
     "recent": [
+      {
+        "user": "tejas-52",
+        "cell": "C1",
+        "bot": "A1"
+      },
       {
         "user": "tejas-52",
         "cell": "B2",
