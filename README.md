@@ -31,7 +31,7 @@
 <!-- ACTIVITY:START -->
 - ⭐ Starred [agent-skills](https://github.com/addyosmani/agent-skills) <sub>2026-12-02</sub>
 
-<sub>Updated automatically every day · last refresh 2026-12-10</sub>
+<sub>Updated automatically every day · last refresh 2026-12-11</sub>
 <!-- ACTIVITY:END -->
 
 ---
