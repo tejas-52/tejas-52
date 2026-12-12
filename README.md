@@ -29,9 +29,10 @@
 ## ⚡ Recent activity
 
 <!-- ACTIVITY:START -->
+- 🚀 Pushed new commits to [agentos](https://github.com/tejas-52/agentos) <sub>2026-12-11</sub>
 - ⭐ Starred [agent-skills](https://github.com/addyosmani/agent-skills) <sub>2026-12-02</sub>
 
-<sub>Updated automatically every day · last refresh 2026-12-11</sub>
+<sub>Updated automatically every day · last refresh 2026-12-12</sub>
 <!-- ACTIVITY:END -->
 
 ---
