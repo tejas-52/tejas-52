@@ -1,12 +1,10 @@
-// Interactive profile engine: tic-tac-toe, guestbook, poll (driven by issues)
-// and an auto-updating activity feed (driven by a schedule).
+// Interactive profile engine: tic-tac-toe, driven by GitHub issues.
 //
-//   node scripts/interactive.mjs issues    apply every open game/guestbook/vote issue
-//   node scripts/interactive.mjs reply     comment on and close the issues just applied
-//   node scripts/interactive.mjs activity  refresh the recent-activity section
+//   node scripts/interactive.mjs issues   apply every open move
+//   node scripts/interactive.mjs reply    comment on and close the issues just applied
+//   node scripts/interactive.mjs render   redraw the board from data/state.json
 //
-// Visitor text never reaches a shell: issues are read as JSON through `gh`, and
-// everything shown in the README goes through clean().
+// Visitor text never reaches a shell: issues are read as JSON through `gh`.
 
 import fs from "node:fs";
 import os from "node:os";
@@ -23,22 +21,9 @@ const PROFILE_URL = `https://github.com/${OWNER}`;
 const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
 const readState = () => JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
 const writeState = (s) => fs.writeFileSync(STATE_FILE, JSON.stringify(s, null, 2) + "\n");
-const today = () => new Date().toISOString().slice(0, 10);
 
 function issueUrl(title, body) {
   return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-}
-
-// Keep letters, numbers, emoji and light punctuation; drop links, HTML, markdown and @.
-function clean(text, max = 100) {
-  const s = (text || "")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/https?:\/\/\S+/gi, " ")
-    .replace(/www\.\S+/gi, " ")
-    .replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}‍️ .,!?'":;()\-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return Array.from(s).slice(0, max).join("").trim();
 }
 
 function replaceSection(readme, name, content) {
@@ -133,7 +118,9 @@ function renderTtt(state) {
     "",
     "You're ❌. **Click any ⬜ to play**, and the bot (⭕) answers within about a minute.",
     "",
-    `**Score:** Visitors ${t.score.humans} · Bot ${t.score.bot} · Draws ${t.score.draws}`,
+    t.score.humans + t.score.bot + t.score.draws
+      ? `**Score:** Visitors ${t.score.humans} · Bot ${t.score.bot} · Draws ${t.score.draws}`
+      : "**No one has finished a game yet.** Can you be the first to beat the bot?",
     t.lastResult ? `<br/>Last game: ${t.lastResult}` : "",
     "",
     `<sub>Recent moves: ${recent}</sub>`,
@@ -142,91 +129,9 @@ function renderTtt(state) {
   ].join("\n");
 }
 
-// ---------- guestbook ----------
-function signGuestbook(state, user, body) {
-  const msg = clean(body, 100);
-  if (!msg) return `Your message was empty after removing links and formatting. [Try again](${PROFILE_URL}) with plain text.`;
-  state.guestbook = state.guestbook.filter((e) => e.user !== user);
-  state.guestbook.unshift({ user, msg, date: today() });
-  state.guestbook = state.guestbook.slice(0, 50);
-  return `Thanks for signing the guestbook! Your message is now on my [profile](${PROFILE_URL}). ✍️`;
-}
-
-function renderGuestbook(state) {
-  const link = issueUrl("guestbook|sign", "<!-- Write your message below (up to 100 characters, plain text). Then click Create. -->\n\n");
-  const entries = state.guestbook.slice(0, 5)
-    .map((e) => `- **[@${e.user}](https://github.com/${e.user})**: ${e.msg} <sub>${e.date}</sub>`);
-  return [
-    `<p align="center"><a href="${link}"><img src="https://img.shields.io/badge/✍️_Sign_the_guestbook-2EA043?style=for-the-badge" alt="Sign the guestbook" /></a></p>`,
-    "",
-    ...(entries.length ? entries : ["- No messages yet. Be the first to sign!"]),
-  ].join("\n");
-}
-
-// ---------- poll ----------
-function vote(state, user, optionId) {
-  const p = state.poll;
-  const opt = p.options.find((o) => o.id === (optionId || "").toLowerCase().trim());
-  if (!opt) return `That isn't one of the poll options. Vote from my [profile](${PROFILE_URL}).`;
-  const changed = p.votes[user] && p.votes[user] !== opt.id;
-  p.votes[user] = opt.id;
-  return `${changed ? "Vote changed" : "Vote counted"}: **${opt.label}**. Thanks! See the live results on my [profile](${PROFILE_URL}). 🗳️`;
-}
-
-function renderPoll(state) {
-  const p = state.poll;
-  const counts = Object.fromEntries(p.options.map((o) => [o.id, 0]));
-  for (const id of Object.values(p.votes)) if (id in counts) counts[id]++;
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
-  const rows = p.options.map((o) => {
-    const n = counts[o.id];
-    const filled = total ? Math.round((n / total) * 12) : 0;
-    const url = issueUrl(`vote|${o.id}`, `Just click **Create** to vote for: ${o.label}`);
-    return `| ${o.label} | \`${"█".repeat(filled)}${"░".repeat(12 - filled)}\` ${n} | [Vote](${url}) |`;
-  });
-  return [
-    `**${p.question}**`,
-    "",
-    "| Idea | Votes | |",
-    "|:--|:--|:-:|",
-    ...rows,
-    "",
-    `<sub>${total} vote${total === 1 ? "" : "s"} so far · one vote per person, and voting again changes your vote</sub>`,
-  ].join("\n");
-}
-
-// ---------- activity ----------
-function renderActivity() {
-  const events = JSON.parse(gh(["api", `users/${OWNER}/events/public?per_page=60`]));
-  const lines = [];
-  const seen = new Set();
-  for (const e of events) {
-    const repo = e.repo.name;
-    if (repo === REPO) continue; // skip this profile repo's own updates
-    const link = `[${repo.split("/")[1]}](https://github.com/${repo})`;
-    let text = null;
-    if (e.type === "PushEvent") {
-      const n = e.payload.size ?? e.payload.commits?.length ?? 0;
-      text = `🚀 Pushed ${n || "new"} commit${n === 1 ? "" : "s"} to ${link}`;
-    } else if (e.type === "CreateEvent" && e.payload.ref_type === "repository") text = `✨ Created ${link}`;
-    else if (e.type === "PullRequestEvent" && e.payload.action === "closed" && e.payload.pull_request?.merged) text = `🔀 Merged a pull request in ${link}`;
-    else if (e.type === "PullRequestEvent" && e.payload.action === "opened") text = `📬 Opened a pull request in ${link}`;
-    else if (e.type === "ReleaseEvent") text = `🏷️ Published a release in ${link}`;
-    else if (e.type === "WatchEvent") text = `⭐ Starred ${link}`;
-    if (!text || seen.has(text)) continue;
-    seen.add(text);
-    lines.push(`- ${text} <sub>${e.created_at.slice(0, 10)}</sub>`);
-    if (lines.length === 5) break;
-  }
-  return (lines.length ? lines : ["- Quiet week. Check back soon!"]).join("\n") +
-    `\n\n<sub>Updated automatically every day · last refresh ${today()}</sub>`;
-}
-
 // ---------- main ----------
 function renderAll(state, readme) {
   readme = replaceSection(readme, "TTT", renderTtt(state));
-  readme = replaceSection(readme, "POLL", renderPoll(state));
-  readme = replaceSection(readme, "GUESTBOOK", renderGuestbook(state));
   return readme;
 }
 
@@ -245,8 +150,6 @@ if (mode === "issues") {
     let reply;
     switch (kind.toLowerCase()) {
       case "ttt": reply = playTtt(state, user, rest[1]); break;
-      case "guestbook": reply = signGuestbook(state, user, issue.body); break;
-      case "vote": reply = vote(state, user, rest[0]); break;
       default: continue; // an ordinary issue: leave it alone
     }
     replies.push({ number: issue.number, body: `Hi @${user}! ${reply}` });
@@ -261,13 +164,10 @@ if (mode === "issues") {
     gh(["issue", "close", String(r.number), "--repo", REPO, "--comment", r.body]);
   }
   console.log(`Replied to ${replies.length} issue(s).`);
-} else if (mode === "activity") {
-  fs.writeFileSync(README_FILE, replaceSection(fs.readFileSync(README_FILE, "utf8"), "ACTIVITY", renderActivity()));
-  console.log("Activity refreshed.");
 } else if (mode === "render") {
   fs.writeFileSync(README_FILE, renderAll(readState(), fs.readFileSync(README_FILE, "utf8")));
   console.log("README re-rendered from state.");
 } else {
-  console.error("Usage: node scripts/interactive.mjs issues|reply|activity|render");
+  console.error("Usage: node scripts/interactive.mjs issues|reply|render");
   process.exit(1);
 }

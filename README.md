@@ -1,90 +1,125 @@
 <div align="center">
 
-# Hi, I'm Tejas 👋
+<a href="https://tejasjagdale.com"><img src="./assets/header.svg" width="720" alt="Terminal: Tejas Jagdale, AI engineer and full-stack developer in Dresden, Germany" /></a>
 
-<a href="https://tejasjagdale.com">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=520&lines=AI+Engineer+%26+Full-Stack+Developer;Building+production-ready+AI+apps;Turning+data+into+products;Based+in+Dresden%2C+Germany" alt="Typing intro" />
-</a>
+I build AI agents, RAG tools and full-stack web apps.
 
-<p>
-  <a href="https://tejasjagdale.com"><img src="https://img.shields.io/badge/Portfolio-tejasjagdale.com-58A6FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <img src="https://img.shields.io/badge/Location-Dresden%2C%20Germany-2EA043?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Dresden, Germany" />
-</p>
+**Pick where to go:**
+
+<a href="#projects"><img src="https://img.shields.io/badge/🔥_Projects-F78166?style=for-the-badge" alt="🔥 Projects" /></a>
+<a href="#quiz"><img src="https://img.shields.io/badge/🧠_Quiz-A371F7?style=for-the-badge" alt="🧠 Quiz" /></a>
+<a href="#play"><img src="https://img.shields.io/badge/🎮_Play-2EA043?style=for-the-badge" alt="🎮 Play" /></a>
 
 </div>
 
----
+## Projects
 
-## 📊 GitHub at a glance
+### ⭐ [AgentOS](https://github.com/tejas-52/agentos): shared memory for AI agents
 
-<div align="center">
-  <img height="170" src="./profile-summary-card-output/github_dark/3-stats.svg" alt="GitHub stats" />
-  <img height="170" src="./profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="Most committed languages" />
-  <br/>
-  <img src="https://streak-stats.demolab.com?user=tejas-52&theme=github-dark-blue&hide_border=true" alt="Contribution streak" />
-</div>
+When one agent learns something, the others know it. When a fact changes, every agent that relied on it gets told.
 
----
+<a href="https://tejas-52.github.io/agentos/"><img src="https://raw.githubusercontent.com/tejas-52/agentos/main/docs/board.png" alt="AgentOS live board. Click to open the demo" /></a>
 
-## ⚡ Recent activity
+**[▶ Click to play the live demo](https://tejas-52.github.io/agentos/)** and drag its time slider to see what each agent believed at any moment.
 
-<!-- ACTIVITY:START -->
-- 🚀 Pushed new commits to [agentos](https://github.com/tejas-52/agentos) <sub>2026-12-11</sub>
-- ⭐ Starred [agent-skills](https://github.com/addyosmani/agent-skills) <sub>2026-12-02</sub>
+<details>
+<summary><b>See how it works</b></summary>
+<br/>
 
-<sub>Updated automatically every day · last refresh 2026-12-22</sub>
-<!-- ACTIVITY:END -->
+```text
+Agent A learns a fact   ->  saved to one shared graph
+Agent B reads the fact  ->  the graph remembers who read it
+The fact changes        ->  Agent B gets an alert
+Two agents disagree     ->  the conflict is flagged, not hidden
+```
 
----
+In a seeded, synthetic benchmark it flagged 100% of disagreements and had 0 duplicate task claims. See the [method and limits](https://github.com/tejas-52/agentos/blob/main/docs/BENCHMARKS.md).
 
-## 🔥 Featured projects
+**Built with:** Python, MCP, Cypher, Relate (graph database)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/rentready-ai">🏠 RentReady AI</a></h3>
-      AI rental-application copilot that prepares complete, verified applications.<br/><br/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
-      <a href="https://rentready-ai-chi.vercel.app"><img src="https://img.shields.io/badge/▶_Live_demo-000?logo=vercel" /></a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/krishi-mitra-ai">🌾 KrishiMitra AI</a></h3>
-      AI farming advisor for Indian farmers in Hindi, Marathi and English, with a <a href="https://github.com/tejas-52/farm-genius-voice">voice-first version</a>.<br/><br/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/ai-health-atlas">🩺 AI Health Atlas</a></h3>
-      Municipal health-planning dashboard with Streamlit and R Shiny front ends.<br/><br/>
-      <img src="https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white" />
-      <img src="https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white" />
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/ml-engineer-roadmap">🧠 ML Engineer Roadmap</a></h3>
-      My ML-engineering practice repo, with experiments tracked in Weights &amp; Biases.<br/><br/>
-      <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" />
-      <img src="https://img.shields.io/badge/W%26B-FFBE00?logo=weightsandbiases&logoColor=black" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/FixMyRide">🚗 FixMyRide</a></h3>
-      Roadside-assistance app connecting drivers and mechanics, with Firebase and an Android build.<br/><br/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
-      <img src="https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black" />
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/tejas-52/orbitnet-mesh">🛰️ OrbitNet Mesh</a></h3>
-      Satellite-assisted communication and data-relay system for space transportation.<br/><br/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
-    </td>
-  </tr>
-</table>
+</details>
 
----
+### More projects (click one to open it)
 
-## 🎮 Play tic-tac-toe with me
+<details>
+<summary><b>🏠 RentReady AI</b>: prepare a complete rental application</summary>
+<br/>
+
+An AI copilot that checks documents, answers questions and builds a report before you apply. The app is available in English, German and Hindi.
+
+**Built with:** React, TypeScript, Vercel AI SDK, Supabase
+
+**[▶ Open the live app](https://rentready-ai-chi.vercel.app)** · [Code](https://github.com/tejas-52/rentready-ai)
+
+</details>
+
+<details>
+<summary><b>🧩 Page Chat</b>: ask questions about any web page</summary>
+<br/>
+
+A Chrome extension that summarizes the page you are on and answers questions about it. It uses a local LLM, so it needs no API key.
+
+```text
+Chrome extension  ->  FastAPI  ->  LangChain loads the page  ->  local LLM  ->  answer
+```
+
+**Built with:** Python, FastAPI, LangChain, Ollama · [Code](https://github.com/tejas-52/page-chat)
+
+</details>
+
+<details>
+<summary><b>📚 Simple RAG</b>: see how RAG works, one step at a time</summary>
+<br/>
+
+A small RAG pipeline in three files. Everything runs on your own computer.
+
+```text
+notes.txt  ->  chunk  ->  embed  ->  find the closest chunks  ->  LLM answers from them
+```
+
+**Built with:** Python, sentence-transformers, Ollama · [Code](https://github.com/tejas-52/simple-rag-ollama)
+
+</details>
+
+<details>
+<summary><b>🌾 KrishiMitra AI</b>: farming help by voice</summary>
+<br/>
+
+A voice-first assistant with crop and pest advice, sustainability guidance and farm business ideas.
+
+**Built with:** React, TypeScript, Supabase Edge Functions · [Code](https://github.com/tejas-52/farm-genius-voice)
+
+</details>
+
+<details>
+<summary><b>🩺 AI Health Atlas</b>: health planning for cities</summary>
+<br/>
+
+An interactive dashboard for exploring population, disease, environment and healthcare data by district.
+
+**Built with:** R Shiny, Streamlit, SQLite · [Code](https://github.com/tejas-52/ai-health-atlas)
+
+</details>
+
+## Awards
+
+- 🥈 **2nd Prize**, OUTPUT.DD Coding Competition 2026, Dresden
+- 🛡️ **Best Project in Cybersecurity**, Fusion 2025 National Hackathon
+- 🏆 **Winner**, Technomanthan 2K26
+
+## Quiz
+
+Click an answer to check it.
+
+**Two AgentOS agents grab the same task at the same moment. What happens?**
+
+<details><summary>Both do the work</summary><blockquote>❌ That is the waste AgentOS is built to stop. Try again!</blockquote></details>
+<details><summary>Exactly one of them gets it</summary><blockquote>✅ Right! Claiming a task is a single transaction, so there is only one winner.</blockquote></details>
+<details><summary>The task is deleted</summary><blockquote>❌ Nothing gets lost. Try again!</blockquote></details>
+
+## Play
+
+Tic-tac-toe against my bot. It makes mistakes sometimes, so you can win.
 
 <!-- TTT:START -->
 <div align="center">
@@ -97,7 +132,7 @@
 
 You're ❌. **Click any ⬜ to play**, and the bot (⭕) answers within about a minute.
 
-**Score:** Visitors 0 · Bot 0 · Draws 0
+**No one has finished a game yet.** Can you be the first to beat the bot?
 
 
 <sub>Recent moves: @tejas-52 → C1 (bot → A1) · @tejas-52 → B2 (bot → C2)</sub>
@@ -105,68 +140,22 @@ You're ❌. **Click any ⬜ to play**, and the bot (⭕) answers within about a 
 </div>
 <!-- TTT:END -->
 
----
+<p align="center"><sub>To play, click a square and then <b>Create</b>. You need a GitHub account. This page updates within about a minute.</sub></p>
 
-## 🗳️ Help me choose
+## Tech stack
 
-<!-- POLL:START -->
-**What should I build next?**
-
-| Idea | Votes | |
-|:--|:--|:-:|
-| 🗺️ AI trip planner for budget travel | `░░░░░░░░░░░░` 0 | [Vote](https://github.com/tejas-52/tejas-52/issues/new?title=vote%7Ctravel&body=Just%20click%20**Create**%20to%20vote%20for%3A%20%F0%9F%97%BA%EF%B8%8F%20AI%20trip%20planner%20for%20budget%20travel) |
-| 🗣️ Voice AI language tutor | `░░░░░░░░░░░░` 0 | [Vote](https://github.com/tejas-52/tejas-52/issues/new?title=vote%7Ctutor&body=Just%20click%20**Create**%20to%20vote%20for%3A%20%F0%9F%97%A3%EF%B8%8F%20Voice%20AI%20language%20tutor) |
-| 🚁 Crop-health app using drone photos | `░░░░░░░░░░░░` 0 | [Vote](https://github.com/tejas-52/tejas-52/issues/new?title=vote%7Cdrone&body=Just%20click%20**Create**%20to%20vote%20for%3A%20%F0%9F%9A%81%20Crop-health%20app%20using%20drone%20photos) |
-| 📄 Open-source rental-documents checker | `░░░░░░░░░░░░` 0 | [Vote](https://github.com/tejas-52/tejas-52/issues/new?title=vote%7Cdocs&body=Just%20click%20**Create**%20to%20vote%20for%3A%20%F0%9F%93%84%20Open-source%20rental-documents%20checker) |
-
-<sub>0 votes so far · one vote per person, and voting again changes your vote</sub>
-<!-- POLL:END -->
-
----
-
-## ✍️ Guestbook
-
-<!-- GUESTBOOK:START -->
-<p align="center"><a href="https://github.com/tejas-52/tejas-52/issues/new?title=guestbook%7Csign&body=%3C!--%20Write%20your%20message%20below%20(up%20to%20100%20characters%2C%20plain%20text).%20Then%20click%20Create.%20--%3E%0A%0A"><img src="https://img.shields.io/badge/✍️_Sign_the_guestbook-2EA043?style=for-the-badge" alt="Sign the guestbook" /></a></p>
-
-- No messages yet. Be the first to sign!
-<!-- GUESTBOOK:END -->
-
-<sub>Everything in this section updates through GitHub issues: clicking a link opens a ready-made issue, and a GitHub Action updates this page within about a minute.</sub>
-
----
-
-<details>
-<summary><b>🛠️ Tech stack</b> (click to expand)</summary>
-<br/>
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,python,r,html,css,firebase,supabase,vercel,git,github&perline=7" alt="Tech stack" />
-</p>
-</details>
-
-<details>
-<summary><b>🌱 What I'm working on</b> (click to expand)</summary>
-<br/>
-
-- Production ML engineering: experiment tracking, evaluation and deployment
-- AI copilots that finish real paperwork, such as rental applications
-- Multilingual, voice-first assistants for farmers
-</details>
-
-<details>
-<summary><b>⏰ When I code</b> (click to expand)</summary>
-<br/>
-<p align="center">
-  <img src="./profile-summary-card-output/github_dark/4-productive-time.svg" alt="Productive time" />
-</p>
-</details>
-
----
+| Area | Tools |
+|:--|:--|
+| **AI** | RAG, AI agents, MCP, LangChain, Ollama, scikit-learn |
+| **Backend** | Python, FastAPI, Node.js, PostgreSQL, Supabase, Firebase |
+| **Frontend** | TypeScript, React, Tailwind CSS |
+| **Cloud** | AWS (EC2, Lambda), Docker, GitHub Actions, Vercel |
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tejas-52/tejas-52/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tejas-52/tejas-52/output/github-snake.svg" />
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/tejas-52/tejas-52/output/github-snake.svg" />
-  </picture>
+<br/>
+
+<a href="https://tejasjagdale.com"><img src="https://img.shields.io/badge/Portfolio-58A6FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/tejas-jagdale-030a6b270/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="mailto:dev@tejasjagdale.com"><img src="https://img.shields.io/badge/Email-2EA043?style=for-the-badge" alt="Email" /></a>
+
 </div>

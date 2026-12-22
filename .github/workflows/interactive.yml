@@ -19,9 +19,7 @@ jobs:
   play:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      startsWith(github.event.issue.title, 'ttt|') ||
-      startsWith(github.event.issue.title, 'guestbook|') ||
-      startsWith(github.event.issue.title, 'vote|')
+      startsWith(github.event.issue.title, 'ttt|')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -31,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Apply moves, signatures and votes
+      - name: Apply moves
         run: node scripts/interactive.mjs issues
       - name: Commit and push
         run: |
